@@ -37,6 +37,13 @@
 /* Gimhae-specific store QR layout. */
 .store-qrs{grid-template-columns:repeat(2,minmax(0,1fr));max-width:310px;margin:auto}.store-qrs img{aspect-ratio:1;object-fit:contain;image-rendering:pixelated}.review-info .store-qrs{max-width:300px}.board .brand h1{font-size:35px;white-space:nowrap}.board[data-lang]:not([data-lang="ko"]) .brand span{display:block}
 @media(min-width:750px) and (orientation:landscape){.store-info{padding:7px 9px}.store-qrs{max-width:270px}.review-info .store-qrs{max-width:280px}.review-detail{font-size:17px}.board .brand h1{font-size:33px}.board[data-lang]:not([data-lang="ko"]) .brand h1{font-size:31px}}
+/* Display wake-lock status is intentionally kept in the footer. */
+.footer{display:flex;align-items:center;justify-content:space-between;gap:10px}.footer-copy{margin-left:auto;text-align:right}.wake-toggle{flex:none;background:transparent;border:1px solid #a5b19e;border-radius:4px;color:#234337;padding:2px 6px;font:inherit;font-size:13px;line-height:1.15;font-weight:700;cursor:pointer;white-space:nowrap}.wake-toggle[hidden]{display:none}.wake-toggle[data-state="active"]{color:#315a34}.wake-toggle[data-state="blocked"]{color:#87601d}.wake-toggle:focus-visible{outline:2px solid #a97120;outline-offset:2px}
+@media(max-width:749px),(orientation:portrait){.wake-toggle{font-size:11px}.footer{flex-wrap:wrap}}
+
+
+/* Keep the screen-status control in the far-right footer, clear of menu items. */
+.footer{justify-content:flex-end}.footer .wake-toggle{margin-left:0}
 </style>
 </head>
 <body>
@@ -47,7 +54,7 @@
 <template id="store-info-template"><section class="store-info" aria-label="매장 Wi-Fi"><h2>매장 Wi-Fi</h2><p class="wifi-detail">Wi-Fi : KT_GiGA_5G_A7F2<br><span class="password-label">비밀번호</span> : 7dfc20ck43</p><div class="store-qrs"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAAHeAQAAAABr3+XlAAAEQElEQVR42u2dXZKiShCFz1Ei4A13ADvRuzJwZ/ROcAf4hhHIuQ/1A7YaavfM9OAkLwryNUTW78nMqqbw9WMFgw022GCDDX7qkNRNZ6k0AqgGFArH7LyZ7swlmbUNXhRMABiuLnd34dAGagBQh30GAEfWZ5aQxARHMgPobxzN2gYvBD6TZBmvVlILbrBPAJC+RveuwpPcXcDDdcO5o1w6s7bBy4Vz1WdyLUmDmyIxwYFmMIP/ZVgkmbjv+1QtAFQnbmUGM/hN4GdcsZK6SSakapw0Vgvk0oBC6oG1WkhqJplg+tngd4avHEsN1aEaUIzIVa/VQr1zLCE1x5LBPwoP34ETBBFdTrKgR3MNbnzD+Hx0wNp/HVAIcOdIP99oRWXw8uDkuSlVmEo1dA1imkqpc96p0CAAbOchiquGMXsiH7+oFZXBvxoer+p2cCDl3qmKOBtycgGoPLSNIQcUU90eXniigzsrKoOXAO9z1+nvM4DqsE/8J7mV87gWMRQBYDsPs9XPP60zaxu8HP3sJjojgCrIBDh5UF3OfnzcOXqfvuXSsqIy+KdgPtcwnMc11Hnq5tFOP/Z+3mX62eC3hDeTxlCs81s5jytw6WAC1AN0IYmHjiWatQ1+BH9rWvGVGta++ORjfMg+w2EFuJgcC2nAgTiRqR8xxK2Y4WNl5WzwYuBm3iDqqYG0QA+Ms1ZWZyj970FjhPTVxgetwTByIFWNmPxdPBW8/uOdgVUSg+/IhD6eBx3tJbI0IlVN3+mH1vCgbpcX1XRl1jZ4abALjTEVtMo7nDIwdNg6EuvhUOrEWUecd0z7j//0pX57Y0Vl8MLgj7UPRYhkDZ+xBDcbcil9R+7gdbS4MWsb/OZTqQvHEuhDEePsjjpkLI3uvDGPq8FvAu/uTGycfva5rU5j5LoYMaLHdVpM7cW2WdvgRcHz3NZHWGgYTk/3LqNJw2zEcEcRh5Up19WsbfAfhZOX4SMBHNY+UyksmqY6X9E7bD9n64nl/MltvH41zGS3hpvOisrgJciE2K97mVBJLYM8iDtp9LHzv9Hpd5d/9TuvbdEEg/8K+Miw0mefqxE32JPbM0mdSLrtNlowA4AD3adZ2+B3h/PYv1dBVqzdagj4NaI4s/Qrf1rgRNI8rga/B9zcn0rNZkFeR9eY9hmLuwo471OLKLJNPxv8RvDqRsOYb7fh14rK7yogqXerJeKIkVoowuCfhr8iRMsnJfAG0Yd1ygDkHabY3KGcDSM4J0WL0/QyHK2oDF4afKDL23a6+sQdSDLVB11KnzTl/d3PHL91vjNrG7wYeJ7jmqsO4Tb5lT0+7hz2WgqExvmuAq+PVR3+qpUgVkkMvgOncdH0LGPpSCZ+jyWgEHNpQC5m4aaXBcrGrG3wkkaMmSIImUvOseS3q6z8fjRxWdCjjCXr9A3+vfCvr2GXt9P+7ZbBBhtssMG/H/4fe06cRLaj9eYAAAAASUVORK5CYII=" alt="Wi-Fi 안내 QR 1"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAdkAAAHgAQAAAADBSSrKAAAEb0lEQVR42u2cQZKiShCGvxQjcKe7t8Sb4BzshXAzvIneQHcQD/zfogpQu22d7pgZ6cnaqMCHRpVJ/ZlZWSY+3coZX2gOO+ywww47/N1h2diAndkaW4wTqdlGtiKc6tvae9vhF4eRziwV2h5JagFSqSVXOFURDlUWL2zJJBVX37y6ufFeH/9OHyqHXx8uzWy8TybVlHMOs3BqK0mqAQ5mZoV3mMOThGdfgU17zEySzgCJyhkn8952eOrwLip+4JDoCJB3lsk7zOG/1U04ohosvCWJp1owHZFUJR+4CRc/ZuG97fDU4PM78CkGfFYAeWNrbKkCDokOVsQZwxZjGGnuve3wFOArDT9nA0dYsOkPtezfRn7Wcca4be149MxSBWESIb29sPChcvi11ZCC5MnPgGpIQiBo25L3qkiSgPxMdvPfVjCdd9r+mekGmPtQOfxL4fbuf/CDr5oFH6BcsEukKHnW2FKWKvy3O9soutQxbOSZMoenCh+BUQ09gE8WZoyTAXk7vB7MMhWJyhnLIZsAbFvvbYcnoYaC5KmIMaKYQq4gG8NGvfIHUhXcjQ3FVj3pfPtQOfzL4fknDeN8sYBCNbnea0dIY9C0hoeG4UPl8MvFhu61490ZQ2GFUQwAtWSKkscuZorgWu/x2JDD04GDPwucjCYsCtKRMpXONEZnlmgPqYrOctmK3WKAdW0yQQX1mbKaAogR1008VLmb4PB03ASiCopB0/DQDwsqRg+iIgZN22fUkLy3HX4x+MJVtYeG0afDGP3mwUAkFYkqi25Cb0mtuwkOTwOuf95NWA9wY1IoPAgzxx5g25jNOJka22hQW5lsQRltxIfK4ReG+4BSN8/PnFbAbkO2JxVo9yOoITRbHmlsEDmdZXvezdHdmM4TP9tTyA7/CVgPDcMEdABLWWN5Oz8YaV0Wg5ba/RBYKrr5weS97fD3gddvr14Pz+vTavsvaAak9S7VYQ2QtIdIZZ0FCzMFW0la722HfyPcfgVOVcaYUN7HhLog70Md5lLAbh4u1afinl9KIXsJs8O/G5atoLNtXDe0mw+Lg7IYR81vF+h1Ty+om3tvO/znYHt+xjjDVcXYkE3ALmYM1WylfUwhVxBSyLxZgu1D5fCrwn15wUWxZVRHBWTxYd+HQkNbvikveNRW49vah8rhqcwY8aFP8AUYn/CYjmzrKJjSsJ8Rzc+UF7gacni6bsLFDnWpqmTYk2VPyC7v4v4Vu3mwmW2cQby3HX4l+HGE5nz/K2bvCJpRStHY9j9bI8niLl7Bc1hGDwLsH3lBmsMTgKNaKQuwM5AqJM2aBUm85CaFDJ4QcPivgxuzNMSI6CzvbEVpZokONuxp+lkX2BMCDr8OvL75XEWhtLkDx6VywFaq4GRD0PRkRSzTzxtXQw6/PHy7Q93NvkOxrMAuy82WX0kIeNDU4ekYxsWnOvi54aHfb92Y98m0seLAM2UOTwC2+/e7U3ezufCfdaWGrj4r+M+XiQYYbMeHymGHHXbY4W8N/w/h6i36vB1OWAAAAABJRU5ErkJggg==" alt="Wi-Fi 안내 QR 2"></div></section></template>
 <template id="review-template"><section class="store-info review-info"><h2>카카오 · 네이버 리뷰</h2><div class="store-qrs"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAd4AAAHgAQAAAAAjlTGzAAAEHklEQVR42u2dPZLiSBCF35PYEJ7wxqRvAjeZo6hk7TXmKPRNCm9NtQcREm+NypIEQ08wvcYiJuUoKOlrEUlWVf6qKXz5GAr8h8Nhhx122GGHHf70kBSnT7XUY3sB0PTYXVBLki7pYtNPN1JS79J2+LVh2ZHGjgUAlDpQHdo1QEWoA4Ct3Xj4zSevXdoOL3DH0ClpPWoFTDuGJI2XqnEzQaWD7xgOPzu8uj9cd4DeiwvQ/i0MqyP11ScXLm2HXwEuFakOGLgXN2hOeC8A4MzgAnP4D4MrzfzoI0mykqQjw5mNFMH16DcnA8ml7fDLw7TDBqkOzZl7cSvWagvAPImj3bh3aTu8BDdh+7MLUAsDAHwQIMCtWAmQC8zhV4O7+8Oz2BCQsgeRFhq9XN+nnE2o0mWPDTn8cnA/V/gxMqoOjSRpmkXNCbtLsoZmabadTwyHXwou7nw+EpVCqQhuFQaS3CoAuzxBaK41JUtJt4VL2+Enh8fscT5CaVZQeW0NoVLAFBvyTJnDfwBMplQBSZ35ZrEhFmmFP1AR+mB2E9ra5oxL2+Hlwpu7N1+7CQCaPlUUhXL0nw+UFCqbBdXoWgd3ExxeKByvPq1vzvNbxsBSqWhlquCs5K6xCTKLNTVuSjn8RPCvSn+2YtJp6EhWiuIG7SopMNfY9QC4BgaylMT6tytN/ady+Ing1a+wt3uLfmpAmBb9WsHKLiyuOhlGvug7/Bow746mYqOs/Z2lDHKzTj0lGmSBpc4nhsOLgKeGtHKWHkOtH9+kS/iuH0i6vZ8x3/TPX5L6OaypN6FWKC0CC+wuqXajyW6CvDfB4aeEeTsxpJQfTt1mvek2rFPzZLqd+m6m5JnrtsMLgQ93L28AYJ9jQ8VtjGjmJlwv+qb9KWiaOzRjHnJryOFlWEO5Ws4UGEjBTbPwD9MZD+r2Crgp4Tu4tB1eHnwmK0VwAwwphdxa3w3ObKT3AmdK0kBSH9w/9uRgk8+l7fDTwN10Po1W0ec7RsiVppZcTi90wegTJDch7xjuAju8IJh6JzejLrOyLHCHna30XAHWmHwLf/Yd1i5thxfrJlxXmgLICQEpWrtBhE7YaSwhemjRv9pm9i5thxcG59Zikpup72Yg7S+/51S0knvQfLB5vNL0Mp6jS9vh/yU2ZFnfYMkt3Vj6Oo3Jrjx0vehbniF+2tbp0nZ4cfCZJN/mF9pKrbUXBKX1vyVZpPazx9sL9pjHhtZTMZP/VA4vCi4VgdRkY+803fWoxZQ8gzrgnKyiR2tcNzebikvb4aWYUj+/0xSl1VlXqSFtNKFyB78HTR1ekJug8Z0snRW+RWAqjwi5w75/rG5oc/dr9v5TObwUePaGunaV6oZo5vz8naYD99lA+koXcnRpO7wUmP4/uxx22GGHHX5y+F8ooW/M1G11QQAAAABJRU5ErkJggg==" alt="리뷰 QR 1"><img src="data:image/png;base64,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" alt="리뷰 QR 2"></div><p class="review-detail">카카오/네이버 리뷰 시 각각 버터떡 1개 증정!</p></section></template>
 
-<footer class="footer">BEOMADANG · 메뉴 및 가격은 매장 상황에 따라 변경될 수 있습니다.</footer>
+<footer class="footer"><span class="footer-copy">BEOMADANG · 메뉴 및 가격은 매장 상황에 따라 변경될 수 있습니다.</span><button type="button" class="wake-toggle" id="wake-toggle" aria-pressed="false" hidden>화면 유지</button></footer>
 <noscript>메뉴를 확인하려면 JavaScript를 활성화해 주세요.</noscript>
 </main>
 </div>
@@ -55,6 +62,13 @@
 <script>
 (function(){
 "use strict";
+// Capture the original HTML before menu rendering or wake-lock UI mutates the DOM.
+function staticPageSnapshot(doc){return doc.head.innerHTML.trim()+"\n"+doc.body.innerHTML.trim();}
+const loadedPageSnapshot=staticPageSnapshot(document);
+const autoReloadKey="beomadang-gimhae:auto-reload:"+location.pathname.replace(/index\.html$/,"");
+let reloadPrefs=null;
+try{reloadPrefs=JSON.parse(sessionStorage.getItem(autoReloadKey+":prefs")||"null");sessionStorage.removeItem(autoReloadKey+":prefs");}catch(e){}
+
 const board=document.getElementById("board"), grid=document.getElementById("menu-board");
 let categories=window.MENU||[];
 let translations=window.MENU_TRANSLATIONS||{};
@@ -62,7 +76,7 @@ const UI={"ko":["범아당","BEOMADANG CAFÉ · MENU","가격 단위: 원","⛶ 
 const STORE={"ko":["범아당 김해점","BEOMADANG · GIMHAE","매장 Wi-Fi","카카오 · 네이버 리뷰","카카오/네이버 리뷰 시 각각 버터떡 1개 증정!"],"en":["BEOMADANG","GIMHAE · CAFÉ","Store Wi-Fi","Kakao · Naver Reviews","Get 1 butter rice cake for each Kakao / Naver review!"],"ja":["BEOMADANG","金海店 · カフェ","店内Wi-Fi","Kakao・Naverレビュー","Kakao／Naverレビュー各1件につきバター餅1個プレゼント！"],"zh-CN":["BEOMADANG","金海店 · 咖啡馆","店内 Wi-Fi","Kakao · Naver 评价","Kakao／Naver 每个平台评价赠送黄油年糕一个！"],"zh-TW":["BEOMADANG","金海店 · 咖啡館","店內 Wi-Fi","Kakao · Naver 評論","Kakao／Naver 每個平台評論贈送奶油年糕一個！"]};
 const mobileLayout=window.matchMedia("(max-width:749px),(orientation:portrait)");
 function preferredLanguage(){const raw=(navigator.languages?.[0]||navigator.language||"ko").toLowerCase();if(raw.startsWith("zh"))return /(?:-tw|-hk|-mo|-hant)/.test(raw)?"zh-TW":"zh-CN";if(raw.startsWith("ja"))return "ja";if(raw.startsWith("en"))return "en";return "ko";}
-let lang=mobileLayout.matches?preferredLanguage():"ko";
+let lang=reloadPrefs&&UI[reloadPrefs.lang]?reloadPrefs.lang:(mobileLayout.matches?preferredLanguage():"ko");
 const langIndex={en:0,ja:1,"zh-CN":2,"zh-TW":3};
 function t(s){return lang==="ko"?s:(translations[s]?.[langIndex[lang]]||s);}
 function u(i){return UI[lang][i];}
@@ -70,7 +84,7 @@ function updateLanguageUI(){
  document.documentElement.lang=lang;board.dataset.lang=lang;
  document.querySelector(".brand h1").textContent=STORE[lang][0];document.querySelector(".brand span").textContent=STORE[lang][1];
  document.querySelector(".promo").textContent=t("샐러드 주문 시 음료 1,000원 할인");
- document.querySelector(".unit").textContent=u(2);document.querySelector(".footer").textContent=u(8);
+ document.querySelector(".unit").textContent=u(2);document.querySelector(".footer-copy").textContent=u(8);
  const fs=document.getElementById("fullscreen-toggle");fs.textContent=u(3);fs.setAttribute("aria-label",u(4));
  document.querySelector(".logo").alt=u(14);grid.setAttribute("aria-label",u(10));
  document.querySelectorAll("[data-language]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.language===lang)));
@@ -151,7 +165,7 @@ fit();window.addEventListener("resize",fit,{passive:true});
 const fullscreenButton=document.getElementById("fullscreen-toggle");
 const fullscreenRoot=document.documentElement;
 function isFullscreen(){return !!(document.fullscreenElement||document.webkitFullscreenElement||document.webkitIsFullScreen);}
-function syncFullscreen(){fullscreenButton.hidden=isFullscreen();fit();}
+function syncFullscreen(){fullscreenButton.hidden=isFullscreen();fit();reconcileWakeLock();}
 fullscreenButton.addEventListener("click",async()=>{
  const request=fullscreenRoot.requestFullscreen||fullscreenRoot.webkitRequestFullscreen||fullscreenRoot.webkitRequestFullScreen;
  if(!request){alert(u(12));return;}
@@ -163,7 +177,96 @@ fullscreenButton.addEventListener("click",async()=>{
 });
 document.addEventListener("fullscreenchange",syncFullscreen);
 document.addEventListener("webkitfullscreenchange",syncFullscreen);
+// Keep the staff's display awake without draining ordinary mobile customers' batteries.
+// The browser and operating system remain in control of granting/revoking wake locks.
+const WAKE_COPY={
+ ko:["화면 유지: 켜짐","화면 유지: 대기","화면 유지: 꺼짐","화면 유지: 미지원","화면 꺼짐 방지 전환"],
+ en:["Keep awake: ON","Keep awake: pending","Keep awake: OFF","Keep awake: unsupported","Toggle screen wake lock"],
+ ja:["画面維持：オン","画面維持：待機中","画面維持：オフ","画面維持：非対応","画面維持を切り替える"],
+ "zh-CN":["屏幕常亮：开启","屏幕常亮：等待","屏幕常亮：关闭","屏幕常亮：不支持","切换屏幕常亮"],
+ "zh-TW":["螢幕恆亮：開啟","螢幕恆亮：等待","螢幕恆亮：關閉","螢幕恆亮：不支援","切換螢幕恆亮"]
+};
+const wakeButton=document.getElementById("wake-toggle");
+const wakeSupported=!!(window.isSecureContext&&navigator.wakeLock&&typeof navigator.wakeLock.request==="function");
+let wakeSentinel=null,wakeRequestPending=false,wakeOverride=typeof reloadPrefs?.wakeOverride==="boolean"?reloadPrefs.wakeOverride:null;
+function wantsWakeLock(){return wakeOverride===null?(!mobileLayout.matches||isFullscreen()):wakeOverride;}
+function updateWakeStatus(){
+ const labels=WAKE_COPY[lang]||WAKE_COPY.ko;
+ wakeButton.hidden=mobileLayout.matches&&!isFullscreen()&&wakeOverride===null;
+ const active=!!(wakeSentinel&&!wakeSentinel.released);
+ const wanted=wantsWakeLock();
+ wakeButton.dataset.state=!wakeSupported?"unsupported":active?"active":wanted?"blocked":"off";
+ wakeButton.textContent=labels[!wakeSupported?3:active?0:wanted?1:2];
+ wakeButton.setAttribute("aria-pressed",String(wanted));
+ wakeButton.setAttribute("aria-label",labels[4]);wakeButton.disabled=!wakeSupported;
+}
+async function reconcileWakeLock(){
+ updateWakeStatus();
+ if(!wakeSupported)return;
+ if(!wantsWakeLock()||document.visibilityState!=="visible"){
+  const s=wakeSentinel;wakeSentinel=null;
+  if(s&&!s.released)try{await s.release();}catch(e){}
+  updateWakeStatus();return;
+ }
+ if(wakeRequestPending||(wakeSentinel&&!wakeSentinel.released))return;
+ wakeRequestPending=true;
+ try{
+  const s=await navigator.wakeLock.request("screen");
+  if(!wantsWakeLock()||document.visibilityState!=="visible"){await s.release();return;}
+  wakeSentinel=s;
+  s.addEventListener("release",()=>{if(wakeSentinel===s)wakeSentinel=null;updateWakeStatus();});
+ }catch(e){/* Power saving / browser policy may deny the request. Retry on focus or timer. */}
+ finally{wakeRequestPending=false;updateWakeStatus();}
+}
+wakeButton.addEventListener("click",()=>{wakeOverride=!wantsWakeLock();reconcileWakeLock();});
+document.addEventListener("visibilitychange",reconcileWakeLock);
+window.addEventListener("focus",reconcileWakeLock);
+window.addEventListener("pageshow",reconcileWakeLock);
+window.addEventListener("pagehide",()=>{const s=wakeSentinel;wakeSentinel=null;if(s&&!s.released)s.release().catch(()=>{});});
+if(mobileLayout.addEventListener)mobileLayout.addEventListener("change",reconcileWakeLock);else if(mobileLayout.addListener)mobileLayout.addListener(reconcileWakeLock);
+document.querySelectorAll("[data-language]").forEach(b=>b.addEventListener("click",updateWakeStatus));
+setInterval(reconcileWakeLock,45000);
 syncFullscreen();
+
+// Check the HTML design every 5 minutes. Menu data still updates separately every minute.
+// Only the signage (landscape display or fullscreen) is automatically reloaded.
+const PAGE_CHECK_MS=300000;
+let pageCheckPending=false,lastPageCheck=0;
+function pageRevision(s){let hash=2166136261;for(let i=0;i<s.length;i++){hash^=s.charCodeAt(i);hash=Math.imul(hash,16777619);}return (hash>>>0).toString(16)+"-"+s.length;}
+async function checkPageRevision(){
+ if(pageCheckPending||document.visibilityState!=="visible"||(mobileLayout.matches&&!isFullscreen()))return;
+ if(Date.now()-lastPageCheck<PAGE_CHECK_MS-1000)return;
+ pageCheckPending=true;lastPageCheck=Date.now();
+ try{
+  const url=new URL("./index.html",location.href);
+  const res=await fetch(url.href,{cache:"no-store",credentials:"same-origin"});
+  if(!res.ok)return;
+  const latest=new DOMParser().parseFromString(await res.text(),"text/html");
+  if(!latest.getElementById("board")||!latest.getElementById("menu-board"))return;
+  const snapshot=staticPageSnapshot(latest);
+  if(snapshot===loadedPageSnapshot)return; // Same design: never interrupt the display.
+  const revision=pageRevision(snapshot);
+  // Guard against stale CDN responses or an unexpected browser serialization difference.
+  let storageOK=false;
+  try{
+   if(sessionStorage.getItem(autoReloadKey+":revision")===revision)return;
+   sessionStorage.setItem(autoReloadKey+":revision",revision);
+   sessionStorage.setItem(autoReloadKey+":prefs",JSON.stringify({lang,wakeOverride}));
+   storageOK=true;
+  }catch(e){}
+  if(storageOK){location.reload();}else{
+   const next=new URL(location.href);
+   if(next.searchParams.get("menu_rev")===revision)return;
+   next.searchParams.set("menu_rev",revision);location.replace(next.href);
+  }
+ }catch(e){/* Network/service errors: keep the current menu visible. */}
+ finally{pageCheckPending=false;}
+}
+lastPageCheck=Date.now();
+setInterval(checkPageRevision,PAGE_CHECK_MS);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkPageRevision();});
+window.addEventListener("focus",checkPageRevision);
+
 if(document.fonts)document.fonts.ready.then(fit);
 
 })();
